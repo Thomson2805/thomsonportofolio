@@ -50,6 +50,118 @@
 @media(max-width:900px){.profile-card{position:relative;top:0}.profile-visual{max-width:380px}.about-layout{gap:45px}.nav-links,.download{display:none}.menu{display:block}.mobile-nav{position:fixed;z-index:85;top:95px;left:14px;right:14px;padding:14px;border-radius:16px;background:#10233af2}.mobile-nav.open{display:grid}.mobile-nav a{padding:13px;color:#fff;text-decoration:none}.hero-inner,.about-layout,.journey-layout,.contact-layout{grid-template-columns:1fr}.profile-card{position:relative;top:0;max-width:430px}.capability-map,.project-grid{grid-template-columns:1fr 1fr}.stats-row{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ba-ambient .chip-b,.ba-ambient .chip-c{display:none}.ba-ambient svg{opacity:.12}.ba-chip.three,.ba-chip.four,.ba-chip.five,.analysis-pulse.p2{display:none}.ba-chip{opacity:.45}.data-ticker{bottom:8px}.gallery-slide{flex-basis:88%;padding:0 7px}.gallery-nav{width:42px;height:42px}.gallery-prev{left:2%}.gallery-next{right:2%}.gallery-heading{display:block}.gallery-heading p{margin-top:10px}.wrap,.detail-shell{width:calc(100% - 32px)}.hero-inner{padding-top:130px}.hero-actions{flex-direction:column}.btn{width:100%}.principles,.capability-map,.project-grid,.stats-row,.detail-grid{grid-template-columns:1fr}.section-intro{grid-template-columns:1fr;gap:18px}.process-map{grid-template-columns:1fr}.process-arrow{transform:rotate(90deg)}footer{flex-direction:column;gap:8px}}
 @media(prefers-reduced-motion:reduce){.ba-section-bg,.profile-visual:before,.profile-visual:after{animation:none!important}#siteBaCanvas,.site-flow-label{display:none!important}.ba-ambient,.section-cursor,.has-section-motion:after{display:none!important}.ba-canvas,.ba-stream,.analysis-pulse,.data-ticker{display:none}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none;filter:none}}
+/* Background Fix V6: continuous animation without clipped segments */
+.ba-section-bg {
+  overflow: hidden !important;
+  opacity: .58 !important;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%) !important;
+}
+
+/* Remove the old polygon safe-zone clips that caused broken paths */
+.about .ba-section-bg svg,
+.dark-section .ba-section-bg svg,
+.portfolio .ba-section-bg svg,
+.contact .ba-section-bg svg {
+  clip-path: none !important;
+  width: 112% !important;
+  height: 112% !important;
+  left: -6% !important;
+  top: -6% !important;
+  opacity: .48 !important;
+  transform: none !important;
+  overflow: visible !important;
+}
+
+/* Keep decorative flow continuous, quiet, and behind content */
+.ba-flow {
+  opacity: .32 !important;
+  stroke-width: .8 !important;
+  stroke-dasharray: 11 22 !important;
+}
+
+.ba-flow.alt {
+  opacity: .18 !important;
+  stroke-dasharray: 3 26 !important;
+}
+
+.ba-node { opacity: .24 !important; }
+.ba-pulse { opacity: .15 !important; }
+.ba-label,
+.ba-float { display: none !important; }
+
+/* Soft edge ambience replaces hard clipping */
+.ba-section-bg::before,
+.ba-section-bg::after {
+  opacity: .055 !important;
+  filter: blur(82px) !important;
+}
+
+.about .ba-section-bg::before,
+.dark-section .ba-section-bg::before,
+.portfolio .ba-section-bg::before,
+.contact .ba-section-bg::before {
+  left: -16rem !important;
+  top: 20% !important;
+}
+
+.about .ba-section-bg::after,
+.dark-section .ba-section-bg::after,
+.portfolio .ba-section-bg::after,
+.contact .ba-section-bg::after {
+  right: -16rem !important;
+  bottom: 10% !important;
+}
+
+/* Ensure section content always stays visually above motion */
+.ba-live > .wrap {
+  position: relative !important;
+  z-index: 4 !important;
+}
+
+/* Remove old readability blobs that could create visible boundaries */
+.section-intro > div:last-child::before,
+.about-layout > div:last-child::before {
+  display: none !important;
+}
+
+/* Gentle full-section edge fade, not polygon clipping */
+.about::before,
+.dark-section::before,
+.portfolio::before,
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 38%, rgba(15, 32, 48, .025) 100%);
+}
+
+.dark-section::before {
+  background: radial-gradient(ellipse at center, transparent 38%, rgba(4, 15, 26, .12) 100%);
+}
+
+@media (max-width: 700px) {
+  .ba-section-bg svg {
+    width: 126% !important;
+    left: -13% !important;
+    opacity: .34 !important;
+  }
+  .ba-node,
+  .ba-pulse { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ba-flow,
+  .ba-flow.alt,
+  .ba-node,
+  .ba-pulse,
+  .ba-section-bg::before,
+  .ba-section-bg::after {
+    animation: none !important;
+  }
+}
 </style>
 </head>
 <body>
