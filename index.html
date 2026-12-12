@@ -142,6 +142,60 @@ section:not(.hero){padding-top:76px;padding-bottom:92px}
 @keyframes baV19Flow{to{stroke-dashoffset:-240}}@keyframes baV19Node{50%{opacity:.22;transform:scale(1.7)}}@keyframes baV19Pulse{0%{transform:scale(.4);opacity:.55}80%,100%{transform:scale(7);opacity:0}}@keyframes baV19Drift{50%{transform:translate3d(75px,-28px,0) scale(1.12)}}@keyframes baV19Contour{to{transform:translate3d(22px,-14px,0) scale(1.025)}}@keyframes baV19PortraitHalo{50%{transform:translateY(-15px) scale(1.1);opacity:.75}}
 @media(max-width:700px){.ba-v19-ambient svg{opacity:.28}.ba-v19-glow{opacity:.1;width:25rem;height:20rem}.ba-v19-pulse{display:none}}
 @media(prefers-reduced-motion:reduce){.ba-v19-route,.ba-v19-points circle,.ba-v19-pulse,.ba-v19-glow,#about.ba-v19-surface .about-v18-contours,#about.ba-v19-surface .about-v18-portrait:before{animation:none!important}}
+
+/* V20: mobile-first layout correction; preserves all CMS content and animations */
+html,body{max-width:100%;overflow-x:clip}
+img,svg,video{max-width:100%}
+@media(max-width:900px){
+ .nav-shell{top:calc(env(safe-area-inset-top,0px) + 10px);width:calc(100% - 24px);max-width:620px;height:62px;border-radius:16px;padding:7px 10px}
+ .brand-mark{width:40px;height:40px;flex:0 0 40px}.brand-copy b{font-size:11px}.brand-copy span{font-size:8px}
+ .menu{display:block;flex:0 0 38px;width:38px;height:38px;cursor:pointer}
+ .mobile-nav{top:calc(env(safe-area-inset-top,0px) + 80px);left:12px;right:12px;border-radius:16px;box-shadow:0 22px 48px rgba(0,0,0,.26)}
+ .mobile-nav a{display:block;text-decoration:none;border-radius:10px}.mobile-nav a:active{background:rgba(255,255,255,.12)}
+ .about-v18-stage{grid-template-columns:minmax(0,1fr) minmax(180px,.9fr);gap:20px;min-height:0}
+ .about-v18-identity{grid-column:1;grid-row:1}.about-v18-portrait{grid-column:2;grid-row:1;height:340px;min-height:0}
+ .about-v18-description{grid-column:1/-1;grid-row:2;padding-bottom:25px}
+ .career-grid,.journey-layout,.contact-layout{grid-template-columns:minmax(0,1fr)}
+ .portfolio-menu,.capability-map,.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cards,.skill-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gallery-slide{flex-basis:82%}
+}
+@media(max-width:600px){
+ .hero-v14{min-height:100svh!important;min-height:100dvh!important;padding:calc(95px + env(safe-area-inset-top,0px)) 16px calc(74px + env(safe-area-inset-bottom,0px))!important;background:linear-gradient(180deg,#10253b 0%,#173b52 44%,#0c1d31 100%)!important}
+ /* Entire reference image is visible instead of cropping away its right side. */
+ .hero-v14-image{inset:0!important;background-size:100% auto!important;background-position:center center!important;background-repeat:no-repeat!important;transform:none!important;filter:none!important}
+ .hero-v14:hover .hero-v14-image{transform:none!important;filter:none!important}
+ .hero-v14-overlay{background:linear-gradient(180deg,rgba(7,19,33,.36) 0%,rgba(7,19,33,.14) 32%,rgba(7,19,33,.2) 60%,rgba(7,19,33,.38) 100%)!important}
+ .hero-v14-copy{width:100%!important;max-width:100%!important;transform:translateY(-1vh)!important;padding:0 2px}
+ .hero-v14-title{font-size:clamp(1.55rem,7.4vw,2.8rem)!important;line-height:1.1!important;letter-spacing:-.045em!important;white-space:nowrap!important}
+ .hero-v14-title .hero-line{white-space:nowrap!important;max-width:100%}
+ .hero-v14-mask{padding:8px 0 12px!important}
+ .hero-v14-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px!important;justify-content:center}
+ .hero-v14-actions a{flex:0 1 auto;min-width:0;font-size:11px!important;padding:11px 14px!important;white-space:nowrap}
+ .hero-v16-cursor,.hero-v16-ring{display:none!important}
+ .about-v18{padding-top:54px!important}.about-v18-heading{font-size:clamp(2.2rem,9vw,3.5rem);margin-bottom:22px}
+ .about-v18-stage{grid-template-columns:minmax(0,1fr);gap:18px}
+ .about-v18-identity{grid-column:1;grid-row:1;text-align:center}
+ .about-v18-portrait{grid-column:1;grid-row:2;height:min(85vw,380px);width:min(86vw,360px);justify-self:center}
+ .about-v18-description{grid-column:1;grid-row:3;padding-bottom:24px;text-align:left}
+ .about-v18 .principles{grid-template-columns:minmax(0,1fr)}
+ .about-v18-principles{padding:28px 0 65px}
+ .wrap,.detail-shell{width:calc(100% - 32px)}
+ .section-intro{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:28px}
+ .section-intro h2{font-size:clamp(2rem,8vw,3rem);overflow-wrap:break-word}
+ .portfolio-menu,.capability-map,.project-grid,.cards,.skill-cards{grid-template-columns:minmax(0,1fr)}
+ .gallery-slide{flex-basis:88%;padding:0 7px}.gallery-nav{width:42px;height:42px}
+ .contact-form input,.contact-form textarea{min-width:0;width:100%}
+ .contact-panel{padding:26px 22px}
+ .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ footer{gap:8px;padding:25px 20px}
+}
+@media(max-width:380px){
+ .hero-v14-title{font-size:clamp(1.48rem,7.2vw,2.1rem)!important}
+ .hero-v14-actions a{font-size:10px!important;padding:10px 12px!important}
+ .brand-copy b{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.hero-v14-image{transition:none!important}}
 </style></head><body><header class="nav-shell"><a class="brand" href="#home"><span class="brand-mark">TS</span><span class="brand-copy"><b>Thomson Saragih</b><span>IT BUSINESS ANALYST</span></span></a><nav class="nav-links"><a href="#home" class="active">Overview</a><a href="#about">Profile</a><a href="#experience">Journey</a><a href="#portfolio">Work</a><a href="#contact">Contact</a></nav><a id="cvTop" class="download" href="/Thomson_Saragih_CV.pdf" download>Download CV</a><button class="menu">☰</button></header><div class="mobile-nav"><a href="#home">Overview</a><a href="#about">Profile</a><a href="#experience">Journey</a><a href="#portfolio">Work</a><a href="#contact">Contact</a></div><main>
 <section id="home" class="hero hero-v14" aria-label="Portfolio overview"><div class="hero-v14-image" aria-hidden="true"></div><div class="hero-v14-overlay" aria-hidden="true"></div><div class="hero-v16-cursor" aria-hidden="true"></div><div class="hero-v14-copy"><div class="hero-v14-mask"><h1 class="hero-v14-title"><span class="hero-line hero-line-one">WELCOME TO MY</span><span class="hero-line hero-line-two">PORTOFOLIO</span></h1></div><div class="hero-v14-actions"><a href="#about">Explore My Journey ↗</a><a href="#portfolio">View Projects →</a></div></div></section>
 <section id="about" class="ba-v19-surface about about-v18 live"><div class="ba-v19-ambient" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><g class="ba-v19-geometry"><path class="ba-v19-route ba-v19-route-a" d="M-120 710 C180 540 300 740 560 600 S960 390 1560 620"/><path class="ba-v19-route ba-v19-route-b" d="M-90 200 C230 390 400 120 720 280 S1130 540 1550 260"/><path class="ba-v19-route ba-v19-route-c" d="M-80 830 C280 640 430 830 750 730 S1190 600 1560 790"/><g class="ba-v19-points"><circle cx="200" cy="605" r="4"/><circle cx="560" cy="600" r="4"/><circle cx="1000" cy="490" r="4"/><circle cx="1200" cy="550" r="4"/></g><circle class="ba-v19-pulse" cx="560" cy="600" r="7"/><circle class="ba-v19-pulse ba-v19-pulse-late" cx="1000" cy="490" r="7"/></g></svg><div class="ba-v19-glow ba-v19-glow-a"></div><div class="ba-v19-glow ba-v19-glow-b"></div></div><div class="about-v18-contours" aria-hidden="true"></div><div class="cursor-follow"></div><div class="wrap"><h2 class="about-v18-heading reveal">About Me</h2><div class="about-v18-stage"><div class="about-v18-identity reveal"><p class="about-v18-hello">Hi, I'm</p><h3 id="profileName">Thomson Saragih</h3><p id="profileRole">IT Business Analyst · SQL &amp; System Integration</p><a id="cvAbout" class="about-v18-btn" href="/Thomson_Saragih_CV.pdf" download>View CV ↗</a></div><div class="about-v18-portrait reveal"><div id="profileFallback" class="profile-fallback">TS</div><img id="profilePhoto" class="profile-photo" alt="Professional profile" hidden></div><div class="about-v18-description reveal"><p id="aboutText">Business Analyst focused on connecting operational needs with practical technology solutions through requirements analysis, testing, data investigation, and stakeholder collaboration.</p><a href="#portfolio" class="about-v18-btn">View Projects ↗</a></div></div><div class="about-v18-principles"><p class="about-v18-overline">HOW I APPROACH BUSINESS ANALYSIS</p><div class="principles"><article class="principle reveal"><small>01</small><h3>Clarify the problem</h3><p>Separate symptoms from root causes before defining requirements.</p></article><article class="principle reveal"><small>02</small><h3>Make decisions traceable</h3><p>Connect business rules, acceptance criteria, testing, and release decisions.</p></article><article class="principle reveal"><small>03</small><h3>Validate with data</h3><p>Use SQL, logs, APIs, and reconciliation to test assumptions.</p></article><article class="principle reveal"><small>04</small><h3>Design for operations</h3><p>Prioritize usability, stabilization, supportability, and business continuity.</p></article></div></div></div></section>
