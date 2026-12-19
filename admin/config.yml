@@ -2,7 +2,6 @@ backend:
   name: github
   repo: Thomson2805/thomsonportofolio
   branch: main
-  # IMPORTANT: Replace with the EXISTING working OAuth base_url from your current GitHub admin/config.yml
   base_url: https://REPLACE-WITH-YOUR-OAUTH-SERVICE.vercel.app
   auth_endpoint: auth
 
@@ -87,14 +86,15 @@ collections:
                 name: gallery
                 widget: list
                 required: false
-                summary: "{{fields.title}}"
+                summary: '{{fields.title}}'
                 fields:
                   - label: Photo Title
                     name: title
                     widget: string
                     required: false
-                    hint: "Contoh: Warehouse Implementation - Site Visit"
-
+                    default: ''
+                    hint: 'Isi judul untuk foto ini, contoh: Warehouse User Training'
                   - label: Project Image
                     name: image
                     widget: image
+                    required: false
