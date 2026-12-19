@@ -87,7 +87,14 @@ collections:
                 name: gallery
                 widget: list
                 required: false
-                summary: '{{fields.title}}'
+                summary: "{{fields.title}}"
                 fields:
-                  - {label: Photo Title, name: title, widget: string, required: false, hint: 'Example: Warehouse SIT - Receiving Validation'}
-                  - {label: Project Image, name: image, widget: image}
+                  - label: Photo Title
+                    name: title
+                    widget: string
+                    required: false
+                    hint: "Contoh: Warehouse Implementation - Site Visit"
+
+                  - label: Project Image
+                    name: image
+                    widget: image
