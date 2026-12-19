@@ -12,9 +12,18 @@
       ],
       "featuredImage": "",
       "gallery": [
-        "/images/uploads/img_20230715_164628.jpg",
-        "/images/uploads/img_20220827_173502.jpg",
-        "/images/uploads/22222.jpeg"
+        {
+          "title": "",
+          "image": "/images/uploads/img_20230715_164628.jpg"
+        },
+        {
+          "title": "",
+          "image": "/images/uploads/img_20220827_173502.jpg"
+        },
+        {
+          "title": "",
+          "image": "/images/uploads/22222.jpeg"
+        }
       ]
     },
     {
